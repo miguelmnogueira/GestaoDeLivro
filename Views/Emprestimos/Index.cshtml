@@ -1,0 +1,60 @@
+﻿@model IEnumerable<GestaoDeLivro.Models.Emprestimo>
+
+<h1 class="mt-4">Empréstimos</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">+ Novo Emprestimo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Livro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Aluno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataEmprestimo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataDevolucao)
+            </th>
+            <th>@Html.DisplayNameFor(model => model.IsDevolvido)</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+
+			var classAtrasado = item.DataDevolucao < DateOnly.FromDateTime(DateTime.Now) ? "table-danger" : "";
+			var classConcluido = item.IsDevolvido ? "table-success" : "";
+			var classConcluidoBtn = item.IsDevolvido ? "d-none" : "";
+
+
+        <tr class="@classAtrasado @classConcluido">
+            <td>
+                @Html.DisplayFor(modelItem => item.Livro.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Aluno.Nome)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataEmprestimo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataDevolucao)
+            </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsDevolvido)
+                </td>
+            <td>
+                    <a class="btn btn-sm btn-success @classConcluidoBtn" asp-action="Complete" asp-route-id="@item.Id">Devolver</a>
+                    <a class="btn btn-sm btn-secondary " asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    <a class="btn btn-sm btn-primary @classConcluidoBtn" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <a class="btn btn-sm btn-danger @classConcluidoBtn" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
